@@ -1,11 +1,39 @@
 
-from flask import current_app as app, render_template,redirect,request,url_for,flash
+from flask import current_app as app, render_template,redirect,request,url_for,session
 from backend.models import db,Users
 
 
-@app.route("/")
+@app.route("/" , methods=["GET","POST"])
 def home():
-    return render_template("login.html")
+    if request.method=="GET":
+        return render_template("login.html")
+
+    if request.method=="POST":
+        email = request.form.get("email")
+        password = request.form.get("password")
+
+        user = Users.query.filter_by(email=email).first()
+
+        if user is None:
+            return redirect(url_for("home"))
+        
+        if user.password!=password:
+            return redirect(url_for("home"))
+
+        if not user.is_approved or not user.is_active:
+            return redirect(url_for("home"))
+
+        session["user_id"] = user.id
+        session["role"] = user.role
+
+        if user.role == "admin":
+            return redirect(url_for("admin_dashboard"))
+
+        elif user.role == "examiner":
+            return redirect(url_for("examiner_dashboard"))
+
+        else:
+            return redirect(url_for("student_dashboard"))
 
 
 @app.route("/register" , methods=["GET" ,"POST"])
@@ -53,3 +81,26 @@ def register():
         return redirect(url_for("home"))
 
     return render_template("register.html")
+
+@app.route("/admin")
+def admin_dashboard():
+    if session.get("role") != "admin":
+        return redirect(url_for("home"))
+
+    return "Welcome Admin"
+
+
+@app.route("/examiner")
+def examiner_dashboard():
+    if session.get("role") != "examiner":
+        return redirect(url_for("home"))
+
+    return "Welcome Examiner"
+
+
+@app.route("/student")
+def student_dashboard():
+    if session.get("role") != "student":
+        return redirect(url_for("home"))
+
+    return "Welcome Student"
