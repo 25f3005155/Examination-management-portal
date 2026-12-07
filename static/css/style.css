@@ -1,0 +1,21 @@
+/* Simple custom styles on top of Bootstrap */
+body { background-color: #f4f6f9; }
+
+.navbar-brand { font-weight: 600; }
+
+/* left menu */
+.sidebar { background: #ffffff; border-right: 1px solid #dee2e6; min-height: calc(100vh - 56px); padding-top: 16px; }
+.sidebar .nav-link { color: #333; border-radius: 6px; margin-bottom: 4px; }
+.sidebar .nav-link:hover { background: #e9ecef; }
+.sidebar .nav-link.active { background: #0d6efd; color: #fff; }
+
+/* dashboard number cards */
+.stat-card { border: none; border-left: 5px solid #0d6efd; }
+.stat-card .number { font-size: 2rem; font-weight: 700; }
+
+/* page heading */
+.page-title { margin-bottom: 20px; }
+
+/* cards and tables */
+.card { border: none; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+.table thead { background: #e9ecef; }
