@@ -15,7 +15,7 @@ def register():
 
     if request.method=="POST":
         username=request.form.get("username")
-        full_name=request.form.get("ful_name")
+        full_name=request.form.get("full_name")
         email=request.form.get("email")
         phone=request.form.get("phone")
         department=request.form.get("department")
@@ -50,6 +50,6 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
-        return redirect(url_for("login"))
+        return redirect(url_for("home"))
 
     return render_template("register.html")

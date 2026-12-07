@@ -5,7 +5,7 @@ from backend.models import db
 app = Flask(__name__)
 
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///emp.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 
