@@ -1,5 +1,5 @@
 import os
-from flask import Flask
+from flask import Flask,session
 from backend.models import db
 from dotenv import load_dotenv
 from backend.models import Users
@@ -14,6 +14,17 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 
 
 db.init_app(app)
+
+@app.context_processor
+def inject_user():
+    user_id = session.get("user_id")
+
+    logged_in_user = None
+
+    if user_id:
+        logged_in_user = db.session.get(Users, user_id)
+
+    return {"logged_in_user": logged_in_user}
 
 
 app.app_context().push()

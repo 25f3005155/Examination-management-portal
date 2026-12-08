@@ -3,7 +3,7 @@ from flask import request, session, redirect, url_for
 from backend.models import db, Users
 
 
-@app.route("/", methods=["GET", "POST"])
+@app.route("/login", methods=["GET", "POST"])
 def home():
 
     if request.method == "GET":
@@ -132,3 +132,7 @@ def register():
         success="Registration successful! You can now log in."
     )
 
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("home"))

@@ -12,4 +12,4 @@ def examiner_dashboard():
     if session.get("role") != "examiner":
         return redirect(url_for("home"))
 
-    return "Welcome Examiner"
+    return render_template("examiner/dashboard.html")

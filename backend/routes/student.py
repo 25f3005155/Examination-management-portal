@@ -10,4 +10,4 @@ def student_dashboard():
     if session.get("role") != "student":
         return redirect(url_for("home"))
 
-    return "Welcome Student"
+    return render_template("student/dashboard.html")
