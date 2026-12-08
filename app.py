@@ -2,6 +2,7 @@ import os
 from flask import Flask
 from backend.models import db
 from dotenv import load_dotenv
+from backend.models import Users
 
 load_dotenv()
 app = Flask(__name__)
@@ -18,10 +19,34 @@ db.init_app(app)
 app.app_context().push()
 
 
-from backend import controller
+from backend.routes import auth, admin, examiner, student
 
 
 db.create_all()
+
+def create_admin():
+
+    admin = Users.query.filter_by(role="admin").first()
+
+    if admin is None:
+
+        admin_email = os.environ.get("ADMIN_EMAIL")
+        admin_password = os.environ.get("ADMIN_PASSWORD")
+
+        new_admin = Users(
+            username="admin",
+            full_name="System Admin",
+            email=admin_email,
+            password=admin_password,
+            role="admin",
+            is_approved=True,
+            is_active=True
+        )
+
+        db.session.add(new_admin)
+        db.session.commit()
+
+create_admin()
 
 if __name__ == "__main__":
     app.run(debug=True)

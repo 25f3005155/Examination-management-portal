@@ -1,13 +1,5 @@
-
-from flask import (
-    current_app as app,
-    render_template,
-    redirect,
-    request,
-    url_for,
-    session
-)
-
+from flask import current_app as app, render_template
+from flask import request, session, redirect, url_for
 from backend.models import db, Users
 
 
@@ -139,30 +131,3 @@ def register():
         "login.html",
         success="Registration successful! You can now log in."
     )
-
-
-@app.route("/admin")
-def admin_dashboard():
-
-    if session.get("role") != "admin":
-        return redirect(url_for("home"))
-
-    return "Welcome Admin"
-
-
-@app.route("/examiner")
-def examiner_dashboard():
-
-    if session.get("role") != "examiner":
-        return redirect(url_for("home"))
-
-    return "Welcome Examiner"
-
-
-@app.route("/student")
-def student_dashboard():
-
-    if session.get("role") != "student":
-        return redirect(url_for("home"))
-
-    return "Welcome Student"
