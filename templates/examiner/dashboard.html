@@ -9,10 +9,12 @@
 </head>
 <body>
 <nav class="navbar navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Examination Management Portal</a>
-    <div><span class="text-white me-3">Dr. Rao (examiner)</span><a class="btn btn-sm btn-outline-light" href="../login.html">Logout</a></div>
-  </div>
+  <div>
+    <span class="text-white me-3">
+        {{ logged_in_user.full_name }} ({{ logged_in_user.role }})
+    </span>
+    <a class="btn btn-sm btn-outline-light" href="{{ url_for('logout') }}">Logout</a>
+</div>
 </nav>
 <div class="container-fluid">
   <div class="row">
